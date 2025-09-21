@@ -1,0 +1,328 @@
+<!DOCTYPE html> <!-- Indica que este documento usa HTML5 (EJEMPLO: siempre al inicio) -->
+<html lang="es"> <!-- Idioma del documento: mejora accesibilidad y SEO (EJEMPLO: lectores de pantalla) -->
+<head>
+  <meta charset="UTF-8"> <!-- Codificación para tildes y eñes (EJEMPLO: evita caracteres raros) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Diseño responsive en móviles (EJEMPLO) -->
+  <meta name="description" content="Página de práctica HTML con ejemplos comentados"> <!-- Descripción breve para SEO (EJEMPLO) -->
+  <meta name="author" content="Tu Nombre"> <!-- Autor del documento (EJEMPLO) -->
+  <title>Mi primera web - HTML comentado</title> <!-- Título visible en la pestaña del navegador (EJEMPLO) -->
+
+  <!-- CSS Para uso practio en la tabla  -->
+  <style>
+    table, th, td { border: 1px solid black; } /* EJEMPLO: borde simple en tabla */
+  </style>
+</head>
+<body>
+  <!-- HEADER: cabecera del sitio (EJEMPLO: título global y navegación interna) -->
+  <header>
+    <h1>Mi primera web (Demo HTML)</h1> <!-- Título principal de la página (EJEMPLO) -->
+    <nav aria-label="Navegación principal"> <!-- Landmark accesible (EJEMPLO) -->
+      <a href="#tablas">Ir a Tablas</a> |
+      <a href="#listas">Ir a Listas</a> |
+      <a href="#formularios">Ir a Formularios</a> |
+      <a href="#texto">Ir a Texto y Enlaces</a> |
+      <a href="#multimedia">Ir a Multimedia</a> |
+      <a href="#extras">Ir a Extras</a>
+    </nav>
+    <!-- Nota: enlaces anteriores son anclas internas que saltan a secciones del mismo documento (EJEMPLO) -->
+  </header>
+
+  <!-- MAIN: contenido principal único por página (EJEMPLO) -->
+  <main id="contenido">
+    <!-- SECCIÓN: TABLAS con datos de ejemplo (EJEMPLO) -->
+    <section id="tablas">
+      <h2>Tabla de productos (EJEMPLO)</h2>
+      <p>La tabla muestra productos con su precio y stock, incluyendo un total en el pie.</p>
+      <table> <!-- Tabla sin estilos CSS aplicados (solo HTML) -->
+        <caption>Lista de Productos Pokémon</caption> <!-- Título/descripcion de la tabla (EJEMPLO) -->
+        <colgroup> <!-- Define columnas (EJEMPLO: referencia semántica) -->
+          <col span="1">
+          <col span="1">
+          <col span="1">
+        </colgroup>
+        <thead> <!-- Encabezados de columna (EJEMPLO) -->
+          <tr>
+            <th scope="col">Producto</th> <!-- scope="col": indica encabezado de columna -->
+            <th scope="col">Stock</th>
+            <th scope="col">Precio</th>
+          </tr>
+        </thead>
+        <tbody> <!-- Cuerpo de datos (EJEMPLO) -->
+          <tr>
+            <td>Snorlax</td> <!-- Nombre del producto (EJEMPLO) -->
+            <td>15</td> <!-- Precio en números simples (EJEMPLO) -->
+            <td>2500</td> <!-- Unidades en inventario (EJEMPLO) -->
+          </tr>
+          <tr>
+            <td>Mewtwo</td>
+            <td>3</td>
+            <td>120000</td>
+          </tr>
+          <tr>
+            <td>Poké Ball para evento</td>
+            <td>50</td>
+            <td>12000</td>
+          </tr>
+        </tbody>
+        <tfoot> <!-- Pie de la tabla para totales (EJEMPLO) -->
+          <tr> <!-- Buena práctica: usar fila también en el pie -->
+            <td colspan="2">Total</td> <!-- colspan une 2 celdas para alinear el total -->
+            <td>134500</td> <!-- Total estático a modo de ejemplo -->
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- SECCIÓN: LISTAS (EJEMPLO: ul, ol, y dl) -->
+    <section id="listas">
+      <h2>Listas (EJEMPLO)</h2>
+
+      <!-- Lista no ordenada: ideal para ítems sin prioridad -->
+      <h3>Lista no ordenada (ul)</h3>
+      <ul>
+        <li>Elemento 1</li> <!-- Cada li es un elemento de lista -->
+        <li>Elemento 2</li>
+        <li>Elemento 3</li>
+        <li>Elemento 4</li>
+      </ul>
+
+      <!-- Lista ordenada: ideal para pasos o prioridades -->
+      <h3>Lista ordenada (ol)</h3>
+      <ol>
+        <li value="50">Elemento 1 (comienza en 50)</li> <!-- value establece el número -->
+        <li>Elemento 2</li>
+        <li>Elemento 3</li>
+        <li>
+          Sublista de pasos:
+          <ol> <!-- Lista ordenada anidada (subpasos) -->
+            <li style="list-style-type: lower-alpha;">sub elemento a</li> <!-- Estilo inline de ejemplo -->
+            <li style="list-style-type: lower-alpha;">sub elemento b</li>
+          </ol>
+        </li>
+      </ol>
+
+      <!-- Lista de definiciones: términos y sus descripciones -->
+      <h3>Lista de definiciones (dl)</h3>
+      <dl>
+        <dt>HTML</dt> <!-- Término -->
+        <dd>Lenguaje de marcado para páginas web.</dd> <!-- Definición -->
+        <dt>CSS</dt>
+        <dd>Lenguaje de estilos para diseño y presentación.</dd>
+        <dt>JavaScript</dt>
+        <dd>Lenguaje de programación para interactividad.</dd>
+      </dl>
+    </section>
+
+    <!-- SECCIÓN: FORMULARIOS con muchos tipos de campo y comentarios detallados (EJEMPLO) -->
+    <section id="formularios">
+      <h2>Formulario de pedido (EJEMPLO)</h2>
+      <p>Este formulario usa GET para que veas los datos en la URL al enviarlo.</p>
+
+      <form action="/formulario" method="get"> <!-- action: URL destino; method="get": datos visibles en la URL -->
+        <!-- Agrupa campos relacionados visualmente y semánticamente -->
+        <fieldset>
+          <legend>Datos del cliente</legend> <!-- Título del grupo de campos -->
+
+          <label for="nombre">Nombre</label> <!-- label describe el input con id coincidente -->
+          <input id="nombre" name="nombre" type="text" placeholder="Nombre" value="Chanchito" required>
+          <!-- type="text": campo de texto; placeholder: pista; value: valor inicial; required: obligatorio -->
+
+          <label for="apellido">Apellido</label>
+          <input id="apellido" name="apellido" type="text" placeholder="Apellido" value="Feliz">
+
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" placeholder="usuario@ejemplo.com" required>
+          <!-- type="email": validación básica de formato correo -->
+
+          <label for="navegador">Navegador favorito (autocompletar)</label>
+          <input id="navegador" name="navegador" list="lista-navegadores" placeholder="Escribe para ver opciones">
+          <!-- list enlaza a datalist para sugerencias -->
+          <datalist id="lista-navegadores"> <!-- Sugerencias nativas -->
+            <option value="Chrome">
+            <option value="Firefox">
+            <option value="Safari">
+            <option value="Edge">
+          </datalist>
+
+          <label for="fecha">Fecha de entrega</label>
+          <input id="fecha" name="fecha" type="date"> <!-- Selector de fecha nativo -->
+        </fieldset>
+
+        <fieldset>
+          <legend>Pedido</legend>
+
+          <label for="producto">Producto</label>
+          <select id="producto" name="producto" required>
+            <!-- select: lista desplegable, option: ítems -->
+            <option value="">Selecciona un producto</option>
+            <option value="snorlax" selected>Snorlax</option>
+            <option value="mewtwo">Mewtwo</option>
+            <option value="pokeball">Poké Ball evento</option>
+          </select>
+
+          <label for="cantidad">Cantidad</label>
+          <input id="cantidad" name="cantidad" type="number" min="1" max="100" step="1" value="1">
+          <!-- number: permite valores numéricos con límites -->
+
+          <p>Método de entrega</p>
+          <!-- Radios: misma propiedad name => selección única -->
+          <label><input type="radio" name="entrega" value="tienda" checked> Recoger en tienda</label>
+          <label><input type="radio" name="entrega" value="domicilio"> Envío a domicilio</label>
+
+          <p>Extras</p>
+          <!-- Checkboxes: mismo name puede enviar múltiples valores -->
+          <label><input type="checkbox" name="extras" value="envuelto"> Envoltorio de regalo</label>
+          <label><input type="checkbox" name="extras" value="garantia"> Garantía extendida</label>
+          <br>
+
+          <label for="satisfaccion">Nivel de prioridad (0-10)</label>
+          <!-- oninput actualiza el valor mostrado en el <output> -->
+          <input id="satisfaccion" name="prioridad" type="range" min="0" max="10" value="5"
+                 oninput="document.getElementById('valor-prioridad').value=this.value">
+          <output id="valor-prioridad">5</output> <!-- Muestra el valor del range -->
+        </fieldset>
+
+        <fieldset>
+          <legend>Comentarios</legend>
+          <label for="comentario">Nota para el pedido</label>
+          <textarea id="comentario" name="comentario" rows="5" cols="50" placeholder="Escribe instrucciones...">Entregar por la tarde, por favor.</textarea>
+          <!-- textarea: campo multilínea; texto interno: valor por defecto -->
+        </fieldset>
+
+        <!-- BOTONES: cada tipo con su función -->
+        <button type="button" onclick="alert('Este botón no envía el formulario')">Probar botón</button>
+        <!-- type="button": NO envía; se usa para acciones personalizadas -->
+        <button type="reset">Limpiar</button> <!-- type="reset": restaura valores iniciales -->
+        <button type="submit">Enviar (GET)</button> <!-- type="submit": envía a la URL de action -->
+      </form>
+    </section>
+
+    <!-- SECCIÓN: TEXTO y ENLACES con ejemplos (EJEMPLO) -->
+    <section id="texto">
+      <h2>Texto y enlaces (EJEMPLO)</h2>
+
+      <h3>Encabezados</h3>
+      <p>Ejemplo de jerarquía: h1 más importante, h6 menos.</p>
+      <h1>Encabezado 1</h1>
+      <h2>Encabezado 2</h2>
+      <h3>Encabezado 3</h3>
+      <h4>Encabezado 4</h4>
+      <h5>Encabezado 5</h5>
+      <h6>Encabezado 6</h6>
+
+      <h3>Párrafos y span</h3>
+      <p>Este es un párrafo con un <span style="color: orange;">fragmento resaltado</span> como ejemplo de uso de span.</p>
+      <!-- span: contenedor en línea; aquí con un style inline únicamente para mostrar el efecto -->
+
+      <h3>Separador y salto de línea</h3>
+      <p>Línea 1<br>Línea 2 (usando br)</p> <!-- br: salto de línea -->
+      <hr> <!-- hr: separador horizontal -->
+
+      <h3>Enlaces</h3>
+      <p>
+        <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Ir a Google (nueva pestaña)</a>
+        <!-- target="_blank": abre en nueva pestaña; rel por seguridad -->
+      </p>
+      <p><a href="#formularios">Ir a la sección Formularios (ancla interna)</a></p>
+      <p><a href="ramirorojasb@gmail.com">Enviar email</a> | <a href="tel:+57 3214685263">Llamar</a></p>
+    </section>
+
+    <!-- SECCIÓN: MULTIMEDIA y widgets nativos (EJEMPLO) -->
+    <section id="multimedia">
+      <h2>Multimedia y widgets (EJEMPLO)</h2>
+
+      <h3>Imagen con texto alternativo</h3>
+      <img src="img/Snorlax.jpeg" alt="Snorlax durmiendo" width="300">
+      <!-- alt: se lee por lectores de pantalla y aparece si no carga la imagen -->
+
+      <h3>Picture (responsivo) con fallback</h3>
+      <picture>
+        <source media="(max-width: 600px)" srcset="img/snorlax-small.jpeg"> <!-- versión móvil -->
+        <img src="img/snorlax-large.jpeg" alt="Snorlax en alta resolución"> <!-- imagen por defecto -->
+      </picture>
+
+      <h3>Audio (si existen archivos)</h3>
+      <audio controls preload="metadata">
+        <source src="audio/musica.mp3" type="audio/mpeg">
+        <source src="audio/musica.ogg" type="audio/ogg">
+        Tu navegador no soporta audio. <!-- Fallback de texto -->
+      </audio>
+
+      <h3>Video (si existen archivos)</h3>
+      <video width="400" height="300" controls>
+        <source src="video/demo.mp4" type="video/mp4">
+        <source src="video/demo.webm" type="video/webm">
+        <track kind="subtitles" srclang="es" src="video/subtitulos-es.vtt" label="Español">
+        Tu navegador no soporta video. <!-- Fallback de texto -->
+      </video>
+
+      <h3>Details/Summary (colapsable nativo)</h3>
+      <details>
+        <summary>Ver términos y condiciones</summary> <!-- Título clickeable -->
+        <p>Al realizar el pedido, aceptas los términos de servicio.</p>
+      </details>
+
+      <h3>Barras de estado</h3>
+      <label for="progreso">Progreso del pedido:</label>
+      <progress id="progreso" value="30" max="100">30%</progress> <!-- 30/100 -->
+      <br>
+      <label for="carga">Uso de recurso:</label>
+      <meter id="carga" value="0.6" min="0" max="1">60%</meter> <!-- de 0 a 1 -->
+    </section>
+
+    <!-- SECCIÓN: EXTRAS útiles (EJEMPLO) -->
+    <section id="extras">
+      <h2>Extras útiles (EJEMPLO)</h2>
+
+      <h3>Mapa de imagen (zonas clicables)</h3>
+      <img src="img/infografia.png" alt="Infografía con zonas clicables" usemap="#mapa-ejemplo" width="300">
+      <map name="mapa-ejemplo">
+        <!-- coords: x1,y1,x2,y2 para rect; x,y,r para circle -->
+        <area shape="rect" coords="10,10,140,140" href="#tablas" alt="Ir a Tablas">
+        <area shape="circle" coords="220,80,40" href="#formularios" alt="Ir a Formularios">
+      </map>
+
+      <h3>Dialog (modal nativo)</h3>
+      <dialog id="miDialogo">
+        <!-- method="dialog": enviar el form cierra el diálogo automáticamente -->
+        <form method="dialog">
+          <p>¿Confirmar envío del pedido?</p>
+          <button value="ok">Aceptar</button>
+          <button value="cancel">Cancelar</button>
+        </form>
+      </dialog>
+      <button onclick="miDialogo.showModal()">Abrir diálogo</button> <!-- Muestra el modal -->
+      <button onclick="miDialogo.close()">Cerrar diálogo</button> <!-- Cierra el modal -->
+
+      <h3>Template (plantilla no visible hasta usarla con JS)</h3>
+      <template id="fila-producto">
+        <!-- Este contenido no se renderiza hasta clonarlo con JS -->
+        <tr>
+          <td class="producto">Nombre</td>
+          <td class="precio">0</td>
+        </tr>
+      </template>
+      <!-- Nota: el template se usa luego con JS si quieres insertar filas dinámicamente -->
+    </section>
+  </main>
+
+  <!-- ASIDE: contenido complementario (EJEMPLO) -->
+  <aside>
+    <h2>Enlaces útiles</h2>
+    <ul>
+      <li><a href="#contenido">Volver al contenido</a></li>
+      <li><a href="#formularios">Ir a formularios</a></li>
+      <li><a href="#multimedia">Ir a multimedia</a></li>
+    </ul>
+  </aside>
+
+  <!-- FOOTER: pie de página con contacto y fecha (EJEMPLO) -->
+  <footer>
+    <address>
+      Contacto: <a href="mailto:ramirorojasb@gmail.com">ramirorojasb@gmail.com</a> | Tel: <a href="tel:+573214685263">+57 3214685263</a>
+    </address>
+    <p>Última actualización: <time datetime="2025-09-20T19:59:00-05:00">20/09/2025 7:59 PM</time></p>
+    <p>&copy; 2025 Demo HTML</p>
+  </footer>
+</body>
+</html>
